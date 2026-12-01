@@ -11,6 +11,7 @@
     <title>{{ _("YunoHost app store") }} | {% block title %}{% endblock %} </title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ _('A catalog of self-hostable applications for YunoHost servers, with quality levels, install instructions and a community wishlist.') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='fork-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='tailwind.css') }}">
     <script>
@@ -29,7 +30,7 @@
           >
             <a class="block" href="/">
               <span class="sr-only">{{ _("Home") }}</span>
-              <img alt="YunoHost Logo" src="{{ url_for('static', filename='ynh_logo_black.svg') }}" class="dark:invert" style="height: 3em;">
+              <img alt="YunoHost Logo" src="{{ url_for('static', filename='ynh_logo_black.svg') }}" class="dark:invert" style="height: 3em;" width="48" height="48">
             </a>
 
             <div class="flex flex-1 items-center justify-end md:justify-between">
@@ -75,6 +76,7 @@
                     role="button"
                     target="_blank"
                     id="toggleDarkMode"
+                    aria-label="{{ _('Toggle light/dark mode') }}"
                   >
                     <i class="fa fa-sun-o inline-block dark:hidden rounded-md border border-gray-300 px-3 py-2.5 hover:bg-gray-100" aria-hidden="true" title="{{ _('Toggle light/dark mode') }}"></i>
                     <i class="fa fa-moon-o hidden dark:inline-block rounded-md border border-gray-300 px-3 py-2.5 hover:bg-gray-100" aria-hidden="true" title="{{ _('Toggle light/dark mode') }}"></i>
@@ -213,6 +215,8 @@
                             alt="Avatar"
                             src="{{ user['avatar_url'] }}"
                             class="h-10 w-10 rounded-full object-cover inline-block"
+                            width="40"
+                            height="40"
                           >
                           {% endif %}
                           <p class="pt-2 ms-2 inline-block text-left">
@@ -261,7 +265,7 @@
 
         <footer class="h-5 my-5 text-center">
           <p>
-            {{ _("Made with <i class='text-red-500 fa fa-heart-o' aria-label='love'></i> using <a class='text-blue-800 dark:text-blue-400' href='https://flask.palletsprojects.com'>Flask</a> and <a class='text-blue-800 dark:text-blue-400' href='https://tailwindcss.com/'>TailwindCSS</a>") }}
+            {{ _("Made with <i class='text-red-500 fa fa-heart-o' role='img' aria-label='love'></i> using <a class='text-blue-800 dark:text-blue-400' href='https://flask.palletsprojects.com'>Flask</a> and <a class='text-blue-800 dark:text-blue-400' href='https://tailwindcss.com/'>TailwindCSS</a>") }}
             • <a class='text-blue-800 dark:text-blue-400' href='https://github.com/YunoHost/appstore'><i class='fa fa-code fa-fw' aria-hidden='true'></i> {{ _("Source") }}</a>
             • <a class='text-blue-800 dark:text-blue-400' href='https://doc.yunohost.org/community/terms_of_services/'>{{ _("Terms of Services") }}</a>
           </p>

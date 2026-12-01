@@ -14,6 +14,8 @@
                  src="{{ url_for('static', filename='app_logo_placeholder.png') }}"
                  {% endif %}
                  loading="lazy"
+                 width="48"
+                 height="48"
                  class="h-12 w-12 rounded-lg object-cover shadow-sm mt-1"
             >
             <h1 class="flex-0 pl-2 pt-3 {% if infos["manifest"]["name"]|length > 12 %}text-2xl{% else %}text-3xl{% endif %} font-bold">{{ infos["manifest"]["name"] }}</h1>
@@ -27,6 +29,7 @@
             {% if infos['level'] == "?" or infos["level"]|int <= 4 %}
             <span class="ml-2 mb-1.5">
                 <i class="fa fa-exclamation-circle text-red-500 py-0.5"
+                   role="img"
                    title="{{ _('This app is currently flagged as broken because it failed our automatic tests.') }} {{ _('This is usually a temporary situation which requires packagers to fix something in the app.') }}"
                    aria-label="{{ _('This app is currently flagged as broken because it failed our automatic tests.') }} {{ _('This is usually a temporary situation which requires packagers to fix something in the app.') }}"
                 ></i>
@@ -34,6 +37,7 @@
             {% elif infos['level'] == 8 %}
             <span class="ml-2 mb-1.5">
                 <i class="fa fa-diamond text-teal-500 py-0.5"
+                   role="img"
                    title="{{ _('This app has been good quality according to our automatic tests over at least one year.') }}"
                    aria-label="{{ _('This app has been good quality according to our automatic tests over at least one year.') }}"
                 ></i>
@@ -86,7 +90,7 @@
             {% endif %}
             <a aria-label="{{ _('Install with YunoHost') }}" title="{{ _('Install with YunoHost') }}" class="h-9.5 inline-block rounded-md border border-gray-300 p-0 bg-gray-900 dark:bg-gray-50 text-white dark:text-black" href="https://install-app.yunohost.org/?app={{ app_id }}">
                 <span class="inline-block text-[11px] leading-3 text-center py-1.5 pl-2">Install<br/>with</span>
-                <span class="inline-block pr-2 pt-1"><img alt="YunoHost" src="{{ url_for('static', filename='horizontal-yunohost.svg') }}"></span>
+                <span class="inline-block pr-2 pt-1"><img alt="YunoHost" src="{{ url_for('static', filename='horizontal-yunohost.svg') }}" width="100" height="23"></span>
             </a>
         </div>
 
