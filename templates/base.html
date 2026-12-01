@@ -11,6 +11,7 @@
     <title>{{ _("YunoHost app store") }} | {% block title %}{% endblock %} </title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ _('Browse the YunoHost app store: catalog of self-hostable applications with quality levels, CI status and wishlist.') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='fork-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='tailwind.css') }}">
     <script>
@@ -29,7 +30,7 @@
           >
             <a class="block" href="/">
               <span class="sr-only">{{ _("Home") }}</span>
-              <img alt="YunoHost Logo" src="{{ url_for('static', filename='ynh_logo_black.svg') }}" class="dark:invert" style="height: 3em;">
+              <img alt="YunoHost Logo" src="{{ url_for('static', filename='ynh_logo_black.svg') }}" class="dark:invert" width="48" height="48" style="height: 3em;">
             </a>
 
             <div class="flex flex-1 items-center justify-end md:justify-between">
@@ -75,6 +76,7 @@
                     role="button"
                     target="_blank"
                     id="toggleDarkMode"
+                    aria-label="{{ _('Toggle light/dark mode') }}"
                   >
                     <i class="fa fa-sun-o inline-block dark:hidden rounded-md border border-gray-300 px-3 py-2.5 hover:bg-gray-100" aria-hidden="true" title="{{ _('Toggle light/dark mode') }}"></i>
                     <i class="fa fa-moon-o hidden dark:inline-block rounded-md border border-gray-300 px-3 py-2.5 hover:bg-gray-100" aria-hidden="true" title="{{ _('Toggle light/dark mode') }}"></i>
