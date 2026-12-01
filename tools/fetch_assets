@@ -26,6 +26,8 @@ curl -L https://cdn.canvasjs.com/ga/canvasjs.min.js > canvasjs.min.js
 # Icons / Forkawesome
 curl https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css > fork-awesome.min.css
 sed -i 's@../fonts/@@g' ./fork-awesome.min.css
+# Load icons without blocking text rendering (Font display insight)
+sed -i 's/@font-face{/@font-face{font-display:swap;/g' ./fork-awesome.min.css
 curl https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/fonts/forkawesome-webfont.woff2?v=1.2.0 > forkawesome-webfont.woff2
 curl https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/fonts/forkawesome-webfont.woff?v=1.2.0 > forkawesome-webfont.woff
 curl https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/fonts/forkawesome-webfont.ttf?v=1.2.0 > forkawesome-webfont.ttf
@@ -36,3 +38,7 @@ curl https://raw.githubusercontent.com/YunoHost/yunohost-artwork/refs/heads/main
 
 # Generate the whole
 ./tailwindcss-linux-x64 --input tailwind-local.css --output tailwind.css --minify
+
+# Nightwind generates a dark variant for the entire color palette and
+# Tailwind never purges plugin-generated CSS, so drop the unused rules
+node ../tools/purge_css.js
