@@ -13,10 +13,10 @@
       @apply text-xs font-medium rounded-md px-2 py-2 transition;
   }
   .btn-success {
-      @apply text-white bg-green-500 hover:bg-green-700;
+      @apply text-white bg-green-700 hover:bg-green-800;
   }
   .btn-primary {
-      @apply text-white bg-blue-500 hover:bg-blue-700;
+      @apply text-white bg-blue-600 hover:bg-blue-700;
   }
   .btn-link {
       @apply bg-gray-100 hover:bg-gray-200;

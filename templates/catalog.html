@@ -27,6 +27,8 @@
                      src="{{ url_for('static', filename='app_logo_placeholder.png') }}"
                      {% endif %}
                      loading="lazy"
+                     width="48"
+                     height="48"
                      class="h-12 w-12 rounded-lg object-cover shadow mt-1"
                 >
             </div>
@@ -38,11 +40,13 @@
                     <span class="text-xs">
                         {% if infos['level'] == "?" or infos["level"]|int <= 4 %}
                         <i class="fa fa-exclamation-circle text-red-500 py-0.5"
+                           role="img"
                            aria-label="{{ _('This app is currently flagged as broken because it failed our automatic tests.') }} {{ _('This is usually a temporary situation which requires packagers to fix something in the app.') }}"
                            title="{{ _('This app is currently flagged as broken because it failed our automatic tests.') }} {{ _('This is usually a temporary situation which requires packagers to fix something in the app.') }}"
                         ></i>
                         {% elif infos['level'] == 8 %}
                         <i class="fa fa-diamond text-teal-500 py-0.5"
+                           role="img"
                            aria-label="{{ _('This app has been good quality according to our automatic tests over at least one year.') }}"
                            title="{{ _('This app has been good quality according to our automatic tests over at least one year.') }}"
                         ></i>
@@ -129,7 +133,7 @@
             <option {% if request.args.get("sort") == "alpha" %}selected{% endif %} value="alpha">{{ _("Alphabetical") }}</option>
             </select>
         </div>
-        <div class="inline-block flex items-center px-2 pt-2 md:pt-0 {% if not user %}opacity-75{% endif %}" {% if not user %}title="{{ _('Requires to be logged-in') }}" aria-label="{{ _('Requires to be logged-in') }}"{% endif %}>
+        <div class="inline-block flex items-center px-2 pt-2 md:pt-0 {% if not user %}opacity-75{% endif %}" {% if not user %}role="img" title="{{ _('Requires to be logged-in') }}" aria-label="{{ _('Requires to be logged-in') }}"{% endif %}>
             <label for="starsonly" class="inline-block relative mr-2 h-4 w-7 cursor-pointer">
               <span class="sr-only">{{ _("Show only apps you starred") }}</span>
               <input type="checkbox" id="starsonly" class="peer sr-only" {% if user and request.args.get("starsonly") %}checked{% endif %} {% if not user%}disabled{% endif %} >
